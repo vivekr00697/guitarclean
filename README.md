@@ -1,4 +1,4 @@
-\# GuitarClean 🎸
+ GuitarClean 🎸
 
 
 
@@ -8,9 +8,9 @@ A personal audio processing tool I built to clean up my own guitar + vocal home 
 
 As a guitarist, I constantly dealt with two problems:
 
-\- \*\*Background noise\*\* — room hum, AC, ambient sounds bleeding into recordings
+Background noise — room hum, AC, ambient sounds bleeding into recordings
 
-\- \*\*Fret squeaks \& string creaks\*\* — the mechanical noise from fingers sliding on strings
+Fret squeaks & string creaks — the mechanical noise from fingers sliding on strings
 
 
 
@@ -18,33 +18,32 @@ GuitarClean solves both using spectral noise gating and transient-based suppress
 
 
 
-\---
 
 
 
-\## Features
+ Features
 
 
 
-\- \*\*Background noise removal\*\* — profiles a quiet region of your recording and uses spectral gating to suppress it across the full track
+Background noise removal — profiles a quiet region of your recording and uses spectral gating to suppress it across the full track
 
-\- \*\*Fret squeak suppression\*\* — detects short high-frequency transients (squeaks, string slides) and soft-gates them without affecting the musical signal
+Fret squeak suppression — detects short high-frequency transients (squeaks, string slides) and soft-gates them without affecting the musical signal
 
-\- \*\*Auto noise profiling\*\* — automatically picks the quietest segment (start or end) as the noise reference
+Auto noise profiling — automatically picks the quietest segment (start or end) as the noise reference
 
-\- \*\*Stereo support\*\* — processes each channel independently
+Stereo support — processes each channel independently
 
-\- \*\*Batch processing\*\* — clean an entire folder of recordings in one command
+Batch processing — clean an entire folder of recordings in one command
 
-\- \*\*Peak normalisation\*\* — output is always normalised to -1 dBFS
-
-
-
-\---
+Peak normalisation — output is always normalised to -1 dBFS
 
 
 
-\## Installation
+
+
+
+
+ Installation
 
 
 
@@ -56,15 +55,15 @@ pip install -r requirements.txt
 
 
 
-\---
 
 
 
-\## Usage
+
+ Usage
 
 
 
-\### Single file
+ Single file
 
 ```bash
 
@@ -80,7 +79,7 @@ python main.py my\_recording.wav output.wav --noise-reduction 0.9 --fret-suppres
 
 
 
-\### Batch processing
+ Batch processing
 
 ```bash
 
@@ -89,8 +88,7 @@ python batch.py ./recordings ./cleaned
 ```
 
 
-
-\### Options
+ Options
 
 
 
@@ -108,29 +106,29 @@ python batch.py ./recordings ./cleaned
 
 
 
-\---
 
 
 
-\## How it works
+
+How it works
 
 
 
-1\. \*\*Noise profiling\*\* — Picks the quietest 1-second window from your recording as the noise reference
+1 Noise profiling — Picks the quietest 1-second window from your recording as the noise reference
 
-2\. \*\*Spectral gating\*\* (via `noisereduce`) — Computes the noise floor in the frequency domain and attenuates frequencies that fall below the signal-to-noise threshold
+2 Spectral gating (via `noisereduce`) — Computes the noise floor in the frequency domain and attenuates frequencies that fall below the signal-to-noise threshold
 
-3\. \*\*Fret suppression\*\* — High-pass filters the signal, computes short-time energy in 10ms frames, and soft-gates frames where high-frequency energy spikes above the mean (characteristic of squeaks, not musical notes)
+3 Fret suppression — High-pass filters the signal, computes short-time energy in 10ms frames, and soft-gates frames where high-frequency energy spikes above the mean (characteristic of squeaks, not musical notes)
 
-4\. \*\*Normalisation\*\* — Peak-normalises the output to -1 dBFS
-
-
-
-\---
+4 Normalisation — Peak-normalises the output to -1 dBFS
 
 
 
-\## Supported formats
+
+
+
+
+ Supported formats
 
 
 
@@ -138,11 +136,11 @@ python batch.py ./recordings ./cleaned
 
 
 
-\---
 
 
 
-\## Tech stack
+
+ Tech stack
 
 
 
@@ -156,7 +154,7 @@ python batch.py ./recordings ./cleaned
 
 
 
-\---
+
 
 
 
